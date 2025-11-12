@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Dobariya - Academic Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body.dark-theme {
+            --bg-color: #0f172a;
+            --text-color: #f8fafc;
+            --card-bg: #1e293b;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --light: #0f172a;
+            --dark: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            padding: 0.75rem 0;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: 1003;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1002;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            margin: 3px 0;
+            transition: all 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: block;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background: transparent;
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            color: var(--text-color);
+            z-index: 1003;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover { 
+            transform: scale(1.12); 
+        }
+
+        .theme-toggle-icon {
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:active .theme-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        body.dark-theme .theme-toggle {
+            border: 2px solid var(--secondary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+            animation: fadeInScale 1s ease-out;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: slideInFromLeft 1s ease-out;
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideInFromRight 1s ease-out;
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: var(--gradient);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .project-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: calc(50% - 40px);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translate(-50%, 50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+        }
+
+        /* SWOT Analysis */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .swot-card {
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .swot-card:hover {
+            transform: scale(1.05);
+        }
+
+        .swot-card.strengths { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .swot-card.weaknesses { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .swot-card.opportunities { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .swot-card.threats { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+
+        .swot-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .swot-card ul {
+            list-style: none;
+        }
+
+        .swot-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .swot-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Testimonials */
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        body.dark-theme .testimonial-text {
+            color: #cbd5e1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: #ffffff;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 3px solid var(--primary);
+        }
+
+        body.dark-theme footer {
+            background: #16213e;
+            color: #ffffff;
+            border-top: 3px solid var(--accent);
+        }
+
+        footer h3 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+            transform: translateY(-5px);
+            background: var(--gradient);
+        }
+
+        /* Responsive */
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .nav-container {
+                padding: 0 4rem;
+            }
+        }
+
+        /* Desktop - compress nav slightly */
+        @media (max-width: 1200px) {
+            nav a {
+                padding: 0.6rem 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+            
+            nav a {
+                padding: 0.6rem 0.6rem;
+                font-size: 0.8rem;
+            }
+            
+            .skills-grid,
+            .project-grid,
+            .swot-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+
+            .hero { 
+                padding: 7rem 2rem 3rem 2rem; 
+            }
+            
+            .hero h1 { 
+                font-size: 2.8rem; 
+            }
+            
+            .tagline { 
+                font-size: 1.15rem; 
+            }
+            
+            .profile-img {
+                width: 240px;
+                height: 240px;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .hamburger {
+                display: flex;
+                order: 2;
+                margin-left: auto;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+                order: 1;
+            }
+            
+            .theme-toggle {
+                order: 3;
+                margin-left: 0.5rem;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 75%;
+                max-width: 320px;
+                background: var(--nav-bg);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding-top: 6rem;
+                gap: 0;
+                transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+                overflow-y: auto;
+            }
+
+            nav ul.active {
+                right: 0;
+            }
+
+            nav ul li {
+                width: 100%;
+                text-align: left;
+                border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+                opacity: 0;
+                transform: translateX(50px);
+                animation: slideIn 0.3s forwards;
+            }
+            
+            nav ul.active li {
+                animation: slideIn 0.3s forwards;
+            }
+            
+            nav ul.active li:nth-child(1) { animation-delay: 0.1s; }
+            nav ul.active li:nth-child(2) { animation-delay: 0.15s; }
+            nav ul.active li:nth-child(3) { animation-delay: 0.2s; }
+            nav ul.active li:nth-child(4) { animation-delay: 0.25s; }
+            nav ul.active li:nth-child(5) { animation-delay: 0.3s; }
+            nav ul.active li:nth-child(6) { animation-delay: 0.35s; }
+            nav ul.active li:nth-child(7) { animation-delay: 0.4s; }
+            nav ul.active li:nth-child(8) { animation-delay: 0.45s; }
+            nav ul.active li:nth-child(9) { animation-delay: 0.5s; }
+            nav ul.active li:nth-child(10) { animation-delay: 0.55s; }
+            
+            @keyframes slideIn {
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            nav a {
+                display: block;
+                padding: 1.2rem 2rem;
+                width: 100%;
+                font-size: 1rem;
+                border-radius: 0;
+            }
+            
+            nav a:hover {
+                background: var(--gradient);
+                transform: translateX(5px);
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .tagline {
+                font-size: 1.05rem;
+            }
+
+            .profile-img {
+                width: 200px;
+                height: 200px;
+            }
+
+            section {
+                padding: 3rem 1.25rem;
+            }
+            
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before { display: none; }
+            .timeline-content { width: 100%; margin: 0 !important; }
+            .timeline-dot { display: none; }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+
+            .btn { 
+                width: 100%; 
+                text-align: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .skills-grid,
+            .project-grid,
+            .swot-grid { 
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+            
+            .logo {
+                font-size: 1.1rem;
+            }
+            
+            .hero { 
+                padding: 6rem 1rem 2.5rem 1rem; 
+            }
+            
+            .hero h1 { 
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+            
+            .tagline { 
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+            
+            .profile-img {
+                width: 170px;
+                height: 170px;
+            }
+            
+            nav a { 
+                font-size: 1rem;
+                padding: 1rem 1.5rem;
+            }
+            
+            section {
+                padding: 2.5rem 1rem;
+            }
+            
+            section h2 {
+                font-size: 1.75rem;
+                margin-bottom: 2rem;
+            }
+            
+            .card, .project-card, .skill-card {
+                padding: 1.25rem;
+            }
+            
+            .btn {
+                padding: 0.9rem 1.25rem;
+                font-size: 0.95rem;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .social-links a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            html:focus-within { scroll-behavior: auto; }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Dev Dobariya</div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#global">Global Awareness</a></li>
+                <li><a href="#future">Future Goals</a></li>
+                <li><a href="#swot">SWOT Analysis</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-toggle-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <img src="Photo.png" alt="Dev Dobariya" class="profile-img">
+            <h1>Dev Dobariya</h1>
+            <p class="tagline">"Architecting Solutions in the Cloud, Building the Future with Code"</p>
+            <p>B.Tech Computer Science Engineering | PDEU, India</p>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">Expected Graduation: June 2027 | CGPA: 9.66</p>
+            <div class="cta-buttons">
+                <a href="#resume" class="btn btn-primary">View Resume</a>
+                <a href="mailto:devdobariya75@gmail.com" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="introduction">
+        <h2>Introduction & Learning Philosophy</h2>
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">My Journey</h3>
+            <p style="margin-bottom: 1.5rem;">
+                As a second-year Computer Science Engineering student at Pandit Deendayal Energy University, I am driven by an insatiable curiosity for technology and its potential to transform lives. My journey in computer science began with a fascination for problem-solving, which has evolved into a passion for building scalable, efficient systems.
+            </p>
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Core Values & Philosophy</h3>
+            <p style="margin-bottom: 1rem;">
+                My academic philosophy is grounded in three core principles:
+            </p>
+            <ul style="margin-left: 2rem; margin-bottom: 1.5rem;">
+                <li><strong>Continuous Learning:</strong> Technology evolves rapidly, and I believe in staying ahead through constant upskilling and exploration of emerging trends.</li>
+                <li><strong>Practical Application:</strong> Theory without practice is incomplete. I strive to implement concepts through hands-on projects that solve real-world problems.</li>
+                <li><strong>Collaborative Growth:</strong> The best innovations emerge from diverse perspectives. I actively engage with communities and lead initiatives that foster knowledge sharing.</li>
+            </ul>
+            <p>
+                With a strong foundation in Data Structures & Algorithms (177+ LeetCode problems solved), cloud computing (AWS SAA-C03 certified), and full-stack development, I am committed to building a career that bridges theoretical knowledge with practical innovation. My goal is to contribute to technologies that make a meaningful impact on society while continuously challenging myself to grow as both a technologist and a leader.
+            </p>
+        </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume">
+        <h2>Resume / CV</h2>
+        
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">📧 Contact Information</h3>
+            <p><strong>Email:</strong> devdobariya75@gmail.com</p>
+            <p><strong>Phone:</strong> +91 7567520798</p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/dev-dobariya-a872b92aa" target="_blank">linkedin.com/in/dev-dobariya</a></p>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">🎓 Education</h3>
+            <h4>B.Tech., Computer Science and Engineering</h4>
+            <p><strong>Pandit Deendayal Energy University (PDEU), India</strong></p>
+            <p>2023 - Present | CGPA: 9.66 | Expected Graduation: June 2027</p>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">💻 Technical Skills</h3>
+            <div style="margin-bottom: 1.5rem;">
+                <h4>CS Fundamentals</h4>
+                <p>Data Structures & Algorithms, DBMS, Operating Systems, OOP, Web Development, Cloud Computing</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h4>Programming Languages</h4>
+                <p>C++, C, Java, Python, HTML, CSS, SQL</p>
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <h4>Frameworks & Databases</h4>
+                <p>MySQL, Node.js (learning)</p>
+            </div>
+            <div>
+                <h4>Developer Tools</h4>
+                <p>Git, GitHub, VS Code, Logisim</p>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">🏆 Certifications & Awards</h3>
+            <ul style="margin-left: 2rem;">
+                <li>AWS Certified Solutions Architect (SAA-C03)</li>
+                <li>Solved 177+ coding problems on LeetCode</li>
+                <li>Regular participant in LeetCode weekly contests with consistent rankings</li>
+                <li>Completed HTML & CSS projects</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">👔 Positions of Responsibility</h3>
+            <div style="margin-bottom: 1rem;">
+                <h4>Cloud and DevOps Head - ENCODE Club</h4>
+                <p>Leading cloud computing initiatives and organizing technical workshops</p>
+            </div>
+            <div>
+                <h4>Cloud Computing Lead - ACM Student Chapter</h4>
+                <p>June 2025 - July 2026</p>
+                <p>Spearheading cloud computing education and fostering technical excellence</p>
+            </div>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">🎯 Areas of Interest</h3>
+            <p>Data Structures & Algorithms (DSA), Web Development, Computer Architecture, Cloud Computing</p>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+        <h2>Interdisciplinary Projects & Research</h2>
+        
+        <div class="project-grid">
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>Smart Cafe System</h3>
+                    <p>Desktop Application | 2025 (In Progress)</p>
+                </div>
+                <div class="project-body">
+                    <h4>Overview & Objectives</h4>
+                    <p>Developing a comprehensive desktop-based cafe management system to streamline operations including order tracking, billing, and inventory management.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Methodologies</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Java Swing for intuitive GUI development</li>
+                        <li>MySQL for robust database management</li>
+                        <li>Modular architecture for scalability</li>
+                        <li>Event-driven programming paradigm</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Key Features</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Real-time order tracking system</li>
+                        <li>Automated billing and invoice generation</li>
+                        <li>Inventory management with low-stock alerts</li>
+                        <li>User authentication and role-based access</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Challenges & Solutions</h4>
+                    <p><strong>Challenge:</strong> Ensuring database connectivity remains stable during high-frequency transactions.</p>
+                    <p><strong>Solution:</strong> Implemented connection pooling and transaction management to optimize performance.</p>
+                    
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Swing</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Desktop App</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>To-Do List Application</h3>
+                    <p>Java Swing | July 2025</p>
+                </div>
+                <div class="project-body">
+                    <h4>Overview & Objectives</h4>
+                    <p>Built a feature-rich task management application to help users organize their daily activities efficiently.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Methodologies</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Object-oriented design principles</li>
+                        <li>Event-driven architecture</li>
+                        <li>ArrayList for dynamic data storage</li>
+                        <li>GUI components: JFrame, JList, JButton</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Outcomes & Innovations</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Full CRUD (Create, Read, Update, Delete) functionality</li>
+                        <li>Task completion tracking with visual indicators</li>
+                        <li>Intuitive user interface with minimal learning curve</li>
+                        <li>Efficient data handling using Java Collections</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Critical Analysis</h4>
+                    <p>This project reinforced my understanding of GUI event handling and data persistence challenges. Future enhancements could include database integration for permanent storage and cloud synchronization capabilities.</p>
+                    
+                    <div class="project-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Swing</span>
+                        <span class="tag">GUI</span>
+                        <span class="tag">CRUD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <h3>16-bit CPU "JAVIK 1.0"</h3>
+                    <p>Logisim | March 2025</p>
+                </div>
+                <div class="project-body">
+                    <h4>Overview & Objectives</h4>
+                    <p>Designed and simulated a complete 16-bit CPU architecture to understand fundamental computer organization principles.</p>
+                    
+                    <h4 style="margin-top: 1rem;">Methodologies</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Digital logic design using Logisim</li>
+                        <li>Integration of ALU, control unit, and memory</li>
+                        <li>Instruction set architecture (ISA) design</li>
+                        <li>Microarchitecture implementation</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Key Components</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Arithmetic Logic Unit (ALU) for computations</li>
+                        <li>Sequence counter for instruction flow</li>
+                        <li>Control unit for instruction decoding</li>
+                        <li>Register file and common bus architecture</li>
+                        <li>4KB addressable memory</li>
+                    </ul>
+                    
+                    <h4 style="margin-top: 1rem;">Outcomes</h4>
+                    <p>Successfully validated the design through test programs demonstrating arithmetic operations, branching logic, and memory access. This project deepened my understanding of computer architecture and low-level system design.</p>
+                    
+                    <div class="project-tags">
+                        <span class="tag">Computer Architecture</span>
+                        <span class="tag">Logisim</span>
+                        <span class="tag">CPU Design</span>
+                        <span class="tag">Digital Logic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+        <h2>Advanced Skill Development & Mastery</h2>
+        
+        <div class="skills-grid">
+            <div class="skill-card fade-in">
+                <h3>💻 Technical Proficiencies</h3>
+                <div class="skill-tags">
+                    <span class="tag">C++</span>
+                    <span class="tag">Java</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Data Structures</span>
+                    <span class="tag">Algorithms</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">HTML/CSS</span>
+                    <span class="tag">Node.js</span>
+                </div>
+                <p style="margin-top: 1rem;">
+                    <strong>Artifacts:</strong> 177+ LeetCode solutions demonstrating problem-solving expertise, ranging from array manipulation to dynamic programming and graph algorithms.
+                </p>
+            </div>
+
+            <div class="skill-card fade-in">
+                <h3>☁️ Cloud Computing</h3>
+                <div class="skill-tags">
+                    <span class="tag">AWS</span>
+                    <span class="tag">EC2</span>
+                    <span class="tag">S3</span>
+                    <span class="tag">Lambda</span>
+                    <span class="tag">CloudWatch</span>
+                    <span class="tag">IAM</span>
+                </div>
+                <p style="margin-top: 1rem;">
+                    <strong>Certification:</strong> AWS Certified Solutions Architect (SAA-C03) - demonstrating proficiency in designing distributed systems, cost optimization, and security best practices.
+                </p>
+            </div>
+
+            <div class="skill-card fade-in">
+                <h3>🎨 Creative Competencies</h3>
+                <div class="skill-tags">
+                    <span class="tag">System Design</span>
+                    <span class="tag">UI/UX</span>
+                    <span class="tag">Problem Solving</span>
+                    <span class="tag">Architecture</span>
+                </div>
+                <p style="margin-top: 1rem;">
+                    <strong>Design Portfolio:</strong> Created intuitive GUI applications demonstrating user-centered design principles and aesthetic appeal combined with functionality.
+                </p>
+            </div>
+
+            <div class="skill-card fade-in">
+                <h3>🤝 Soft Skills</h3>
+                <div class="skill-tags">
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Communication</span>
+                    <span class="tag">Teamwork</span>
+                    <span class="tag">Mentoring</span>
+                    <span class="tag">Public Speaking</span>
+                </div>
+                <p style="margin-top: 1rem;">
+                    <strong>Performance Evaluation:</strong> Leading roles in ENCODE Club and ACM Chapter, conducting workshops, mentoring peers, and fostering collaborative learning environments.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership -->
+    <section id="leadership">
+        <h2>Collaborative & Leadership Experiences</h2>
+        
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Cloud and DevOps Head - ENCODE Club</h3>
+            <p style="margin-bottom: 1rem;"><strong>Duration:</strong> 2024 - Present</p>
+            
+            <h4>Roles & Responsibilities</h4>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li>Leading the cloud computing vertical and organizing technical workshops</li>
+                <li>Mentoring 50+ students in AWS, Azure, and cloud architecture concepts</li>
+                <li>Designing hands-on lab sessions for practical cloud implementation</li>
+                <li>Coordinating with industry experts for guest lectures and webinars</li>
+            </ul>
+            
+            <h4>Team Dynamics & Collaboration</h4>
+            <p style="margin-bottom: 1rem;">
+                Working with a diverse team of technical leads, I've learned the importance of clear communication and delegation. We hold weekly sync meetings to align on objectives and ensure all team members are empowered to contribute their unique perspectives.
+            </p>
+            
+            <h4>Conflict Resolution</h4>
+            <p style="margin-bottom: 1rem;">
+                When scheduling conflicts arose between multiple workshop events, I facilitated a collaborative decision-making process that considered resource availability, student demand, and strategic priorities. This resulted in an optimized event calendar that satisfied all stakeholders.
+            </p>
+            
+            <h4>Achievements & Contributions</h4>
+            <ul style="margin-left: 1.5rem;">
+                <li>Successfully organized 5+ cloud computing workshops with 90% positive feedback</li>
+                <li>Increased club participation in cloud-related activities by 60%</li>
+                <li>Established partnerships with cloud platform providers for student credits</li>
+                <li>Created comprehensive learning resources accessible to all club members</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Cloud Computing Lead - ACM Student Chapter</h3>
+            <p style="margin-bottom: 1rem;"><strong>Duration:</strong> June 2025 - July 2026</p>
+            
+            <h4>Leadership Philosophy</h4>
+            <p style="margin-bottom: 1rem;">
+                I believe in servant leadership - empowering team members to grow while achieving collective goals. My approach focuses on creating an inclusive environment where every voice is heard and valued.
+            </p>
+            
+            <h4>Key Initiatives</h4>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li>Launched "Cloud Fridays" - weekly sessions on cloud technologies</li>
+                <li>Mentoring junior students preparing for cloud certifications</li>
+                <li>Building a community of cloud enthusiasts through collaborative projects</li>
+                <li>Organizing hackathons focused on cloud-native application development</li>
+            </ul>
+            
+            <h4>Team Collaboration Success</h4>
+            <p>
+                Led a cross-functional team of 8 members in organizing a 3-day cloud computing bootcamp. Through effective task distribution, regular check-ins, and fostering open communication, we successfully executed an event that trained 100+ students in cloud fundamentals and hands-on AWS practice.
+            </p>
+        </div>
+    </section>
+
+    <!-- Global Awareness -->
+    <section id="global">
+        <h2>Global Awareness & Ethical Considerations</h2>
+        
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Environmental Impact of Cloud Computing</h3>
+            
+            <h4>Case Study</h4>
+            <p style="margin-bottom: 1rem;">
+                While pursuing AWS certification, I discovered that data centers consume approximately 1-2% of global electricity. This revelation prompted me to explore sustainable cloud architecture practices.
+            </p>
+            
+            <h4>Ethical Implications Analysis</h4>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li><strong>Energy Consumption:</strong> The cloud industry's carbon footprint necessitates responsible resource utilization</li>
+                <li><strong>E-waste:</strong> Rapid hardware obsolescence contributes to environmental degradation</li>
+                <li><strong>Green Computing:</strong> Importance of optimizing code and infrastructure for energy efficiency</li>
+            </ul>
+            
+            <h4>Personal Reflections</h4>
+            <p style="margin-bottom: 1.5rem;">
+                As an aspiring cloud architect, I recognize my responsibility to design systems that balance performance with sustainability. I'm committed to:
+            </p>
+            <ul style="margin-left: 1.5rem;">
+                <li>Advocating for green cloud practices in my projects</li>
+                <li>Educating peers about sustainable computing through workshops</li>
+                <li>Implementing auto-scaling and resource optimization in applications</li>
+                <li>Considering the environmental impact in architectural decisions</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Digital Divide & Technology Access</h3>
+            
+            <h4>Global Perspective</h4>
+            <p style="margin-bottom: 1rem;">
+                Through my leadership roles, I've become acutely aware of the digital divide - how access to technology and education varies dramatically across socioeconomic backgrounds, even within our institution.
+            </p>
+            
+            <h4>Ethical Responsibility</h4>
+            <p style="margin-bottom: 1rem;">
+                This awareness has shaped my approach to technical education:
+            </p>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li>Creating free, accessible learning resources</li>
+                <li>Organizing workshops with no prerequisite barriers</li>
+                <li>Securing free cloud credits for students from all backgrounds</li>
+                <li>Mentoring students regardless of their prior technical knowledge</li>
+            </ul>
+            
+            <h4>Impact & Commitment</h4>
+            <p>
+                Technology should be an equalizer, not a divider. I'm committed to ensuring that the knowledge I gain and the platforms I build are inclusive and accessible to all, contributing to bridging the digital divide rather than widening it.
+            </p>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Data Privacy & Security Ethics</h3>
+            
+            <h4>Scenario Analysis</h4>
+            <p style="margin-bottom: 1rem;">
+                While developing the Smart Cafe System, I faced decisions about data collection and storage. How much customer information should be stored? How long should it be retained?
+            </p>
+            
+            <h4>Ethical Framework Applied</h4>
+            <ul style="margin-left: 1.5rem;">
+                <li><strong>Privacy by Design:</strong> Implemented data minimization - collecting only essential information</li>
+                <li><strong>Security First:</strong> Ensured encrypted storage and secure authentication</li>
+                <li><strong>Transparency:</strong> Documented data handling practices clearly</li>
+                <li><strong>User Rights:</strong> Planned features for data access and deletion requests</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Future Goals -->
+    <section id="future">
+        <h2>Future Aspirations & Professional Development</h2>
+        
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Short-Term Goals (1-2 Years)</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li><strong>Complete Full-Stack Development:</strong> Master Node.js, React, and modern web frameworks</li>
+                <li><strong>Advanced Cloud Certifications:</strong> Pursue AWS Developer Associate and Professional certifications</li>
+                <li><strong>Competitive Programming:</strong> Achieve Expert rating on LeetCode and Codeforces</li>
+                <li><strong>Open Source Contributions:</strong> Actively contribute to prominent open-source projects</li>
+                <li><strong>Internship Experience:</strong> Secure software engineering internship at a product-based company</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Medium-Term Goals (3-5 Years)</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li><strong>Graduate with Distinction:</strong> Maintain 9.5+ CGPA and complete B.Tech with honors</li>
+                <li><strong>Software Engineer Role:</strong> Join a leading tech company focusing on cloud infrastructure or distributed systems</li>
+                <li><strong>Specialization:</strong> Develop deep expertise in either Cloud Architecture, DevOps, or Backend Engineering</li>
+                <li><strong>Leadership Evolution:</strong> Mentor junior engineers and lead technical teams</li>
+                <li><strong>Research Publication:</strong> Publish paper on cloud computing or system optimization</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Long-Term Vision (5-10 Years)</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                <li><strong>Technical Leadership:</strong> Become a Principal Engineer or Solutions Architect</li>
+                <li><strong>Innovation:</strong> Contribute to cutting-edge technologies in cloud computing and AI infrastructure</li>
+                <li><strong>Entrepreneurship:</strong> Potentially founding a tech startup solving real-world problems</li>
+                <li><strong>Teaching & Mentorship:</strong> Give back by teaching at universities or conducting bootcamps</li>
+                <li><strong>Thought Leadership:</strong> Speak at conferences and contribute to the tech community</li>
+            </ul>
+        </div>
+
+        <div class="card fade-in">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Continuous Improvement Strategies</h3>
+            <div style="margin-bottom: 1.5rem;">
+                <h4>Daily Practices</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Solve at least 2 coding problems daily</li>
+                    <li>Read technical articles and documentation</li>
+                    <li>Dedicate 1 hour to personal project development</li>
+                    <li>Engage with tech communities on GitHub and Discord</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <h4>Weekly Goals</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Participate in LeetCode weekly contests</li>
+                    <li>Learn and implement one new technology or concept</li>
+                    <li>Contribute to open-source projects</li>
+                    <li>Attend technical webinars or workshops</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4>Quarterly Reviews</h4>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Assess progress against set goals</li>
+                    <li>Update skill matrix and learning roadmap</li>
+                    <li>Seek feedback from mentors and peers</li>
+                    <li>Adjust strategies based on industry trends</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SWOT Analysis -->
+    <section id="swot">
+        <h2>SWOT Analysis & Self-Assessment</h2>
+        
+        <div class="swot-grid">
+            <div class="swot-card strengths fade-in">
+                <h3>💪 Strengths</h3>
+                <ul>
+                    <li>Strong academic performance (CGPA: 9.66)</li>
+                    <li>AWS certified with cloud expertise</li>
+                    <li>177+ LeetCode problems solved</li>
+                    <li>Leadership experience in technical clubs</li>
+                    <li>Solid foundation in DSA and core CS</li>
+                    <li>Quick learner and adaptable</li>
+                    <li>Excellent problem-solving skills</li>
+                    <li>Strong communication abilities</li>
+                </ul>
+            </div>
+
+            <div class="swot-card weaknesses fade-in">
+                <h3>🎯 Weaknesses</h3>
+                <ul>
+                    <li>Limited industry internship experience</li>
+                    <li>Backend development skills still developing</li>
+                    <li>No published research papers yet</li>
+                    <li>Limited exposure to large-scale systems</li>
+                    <li>Need to improve time management</li>
+                    <li>Open source contributions needed</li>
+                    <li>Public speaking confidence can improve</li>
+                </ul>
+            </div>
+
+            <div class="swot-card opportunities fade-in">
+                <h3>🚀Opportunities</h3>
+                <ul>
+                    <li>Growing demand for cloud engineers</li>
+                    <li>Emerging technologies (AI/ML, DevOps)</li>
+                    <li>Remote work opportunities globally</li>
+                    <li>Startup ecosystem in India booming</li>
+                    <li>University research collaborations</li>
+                    <li>Tech conferences and hackathons</li>
+                    <li>Online learning platforms and courses</li>
+                    <li>Leadership roles in student chapters</li>
+                </ul>
+            </div>
+
+            <div class="swot-card threats fade-in">
+                <h3>⚠️ Threats</h3>
+                <ul>
+                    <li>Highly competitive job market</li>
+                    <li>Rapidly changing technology landscape</li>
+                    <li>Economic uncertainties affecting hiring</li>
+                    <li>Need to continuously upskill</li>
+                    <li>Impostor syndrome in tech community</li>
+                    <li>Work-life balance challenges</li>
+                    <li>AI automation of certain coding tasks</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="margin-top: 3rem;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Key Achievements</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li>Maintained consistent academic excellence with 9.66 CGPA</li>
+                <li>Earned AWS Solutions Architect certification as a second-year student</li>
+                <li>Built multiple full-stack projects demonstrating practical skills</li>
+                <li>Led technical initiatives impacting 100+ students</li>
+                <li>Developed strong problem-solving abilities through 177+ LeetCode solutions</li>
+            </ul>
+            
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Lessons Learned</h3>
+            <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                <li><strong>Consistency Matters:</strong> Daily practice in DSA yielded better results than cramming</li>
+                <li><strong>Learning by Doing:</strong> Project-based learning solidifies theoretical concepts</li>
+                <li><strong>Community is Key:</strong> Collaborating with peers accelerates growth</li>
+                <li><strong>Balance is Essential:</strong> Managing academics, projects, and leadership requires prioritization</li>
+                <li><strong>Feedback Fuels Growth:</strong> Actively seeking and implementing feedback has been transformative</li>
+            </ul>
+            
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Areas for Growth</h3>
+            <ul style="margin-left: 1.5rem;">
+                <li><strong>Industry Exposure:</strong> Need to gain practical experience through internships</li>
+                <li><strong>Full-Stack Proficiency:</strong> Complete backend development learning journey</li>
+                <li><strong>Open Source:</strong> Increase contributions to open-source projects</li>
+                <li><strong>Research Skills:</strong> Develop academic writing and research methodologies</li>
+                <li><strong>Networking:</strong> Build stronger connections with industry professionals</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <h2>Testimonials & Recommendations</h2>
+        
+        <div class="testimonial-slider">
+            <div class="testimonial fade-in">
+                <p class="testimonial-text">
+                    "Dev has demonstrated exceptional leadership as the Cloud and DevOps Head of ENCODE Club. His ability to simplify complex cloud concepts and his dedication to mentoring peers has significantly elevated the technical competency of our club members. His workshops are always well-organized, engaging, and practical."
+                </p>
+                <p class="testimonial-author">- Faculty Advisor, ENCODE Club, PDEU</p>
+            </div>
+
+            <div class="testimonial fade-in">
+                <p class="testimonial-text">
+                    "I had the pleasure of working with Dev on the ACM Student Chapter initiatives. His technical expertise in cloud computing combined with his collaborative spirit makes him an invaluable team member. He's always willing to help others and shares knowledge generously. Dev's consistent performance in competitive programming and his AWS certification at such an early stage in his academic journey showcase his dedication and talent."
+                </p>
+                <p class="testimonial-author">- ACM Chapter President, PDEU</p>
+            </div>
+
+            <div class="testimonial fade-in">
+                <p class="testimonial-text">
+                    "Dev stands out among his peers for his strong problem-solving abilities and consistent academic performance. His projects demonstrate not just technical proficiency but also creative thinking and attention to user experience. His curiosity and eagerness to learn make him a model student. I'm confident he has a bright future in the tech industry."
+                </p>
+                <p class="testimonial-author">- Professor, Computer Science Department, PDEU</p>
+            </div>
+
+            <div class="testimonial fade-in">
+                <p class="testimonial-text">
+                    "As a fellow student working alongside Dev in various technical initiatives, I've witnessed his growth as both a developer and a leader. He's approachable, patient when explaining concepts, and always pushes the team to deliver quality work. His contribution to our study groups and coding sessions has helped many of us improve our skills significantly."
+                </p>
+                <p class="testimonial-author">- Peer Student, CSE Department, PDEU</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 style="margin-bottom: 1rem;">Let's Connect!</h3>
+        <p style="margin-bottom: 1rem;">I'm always open to discussing technology, collaboration opportunities, or just having a great conversation about the future of computing.</p>
+        
+        <p><strong>Email:</strong> devdobariya75@gmail.com</p>
+        <p><strong>Phone:</strong> +91 7567520798</p>
+        
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/dev-dobariya-a872b92aa" target="_blank" title="LinkedIn">🔗 LinkedIn</a>
+            <a href="https://github.com" target="_blank" title="GitHub">💻 GitHub</a>
+            <a href="mailto:devdobariya75@gmail.com" title="Email">📧 Email</a>
+        </div>
+        
+        <p style="margin-top: 2rem; opacity: 0.7;">© 2025 Dev Dobariya | Last Updated: November 2025</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Built with passion, code, and a vision for the future</p>
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-toggle-icon');
+        const body = document.body;
+
+        const getIconSvg = (mode) => {
+            if (mode === 'sun') {
+                // Sun icon (beautified SVG)
+                return `
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>`;
+            }
+            // Moon icon (beautified SVG)
+            return `
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>`;
+        };
+
+        const applyIcon = () => {
+            const mode = body.classList.contains('dark-theme') ? 'sun' : 'moon';
+            themeIcon.innerHTML = getIconSvg(mode);
+        };
+
+        // Initialize theme from storage
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+        applyIcon();
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            localStorage.setItem('theme', body.classList.contains('dark-theme') ? 'dark' : 'light');
+            applyIcon();
+        });
+
+        // Hamburger Menu Functionality
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effect to cards
+        document.querySelectorAll('.card, .project-card, .skill-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dynamic year in footer
+        document.querySelector('footer p:last-child').innerHTML = 
+            `© ${new Date().getFullYear()} Dev Dobariya | Last Updated: November 2025<br>Built with passion, code, and a vision for the future`;
+    </script>
+</body>
+</html>
