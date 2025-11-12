@@ -223,7 +223,16 @@
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             margin-bottom: 1.5rem;
             animation: fadeInScale 1s ease-out;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+            /* smooth transform for hover scaling */
+            transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms ease;
+            will-change: transform;
+        }
+
+        /* Slightly enlarge profile image on hover to draw attention */
+        .profile-img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 18px 60px rgba(0,0,0,0.35);
         }
 
         @keyframes fadeInScale {
@@ -241,6 +250,37 @@
             font-size: 3.5rem;
             margin-bottom: 1rem;
             animation: slideInFromLeft 1s ease-out;
+            transition: transform 220ms cubic-bezier(.2,.9,.2,1), letter-spacing 220ms ease, text-shadow 220ms ease;
+            will-change: transform, letter-spacing;
+        }
+
+        /* small stylized moniker/handle under the name */
+        .hero-moniker {
+            display: inline-block;
+            margin-top: 0.25rem;
+            font-size: 0.95rem;
+            letter-spacing: 1.2px;
+            color: rgba(255,255,255,0.95);
+            background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 6px 18px rgba(12,10,30,0.12);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* hover effect for large screens / pointer devices only */
+        @media (hover: hover) and (pointer: fine) {
+            .hero h1:hover {
+                transform: translateY(-6px) scale(1.02);
+                letter-spacing: 1px;
+                text-shadow: 0 10px 30px rgba(12,10,30,0.12);
+            }
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .hero h1 { transition: none !important; }
         }
 
         @keyframes slideInFromLeft {
@@ -459,15 +499,21 @@
             box-shadow: 0 0 0 4px var(--primary);
         }
 
-        /* SWOT Analysis */
+
+        /* SWOT Analysis - redesigned to 2x2 grid with equal-height cards */
         .swot-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 1fr; /* ensure rows match height */
             gap: 2rem;
             margin-top: 2rem;
+            align-items: stretch;
         }
 
         .swot-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
             padding: 2rem;
             border-radius: 15px;
             color: white;
@@ -572,15 +618,44 @@
             text-decoration: none;
             font-size: 1.5rem;
             transition: all 0.3s ease;
-            padding: 0.5rem 1rem;
+            padding: 0.6rem 1rem;
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 140px;
+            justify-content: center;
         }
 
         .social-links a:hover {
             color: #ffffff;
             transform: translateY(-5px);
             background: var(--gradient);
+        }
+
+        /* Small inline icons for social links */
+        .social-icon {
+            width: 28px;
+            height: 28px;
+            display: inline-block;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+        }
+
+        /* Paragraph justification across the document for improved readability
+           Keep hero and footer paragraphs centered for visual balance */
+        p {
+            text-align: justify;
+            text-justify: inter-word;
+            hyphens: auto;
+        }
+
+        /* Exceptions: keep hero and footer content centered */
+        .hero p,
+        .hero .tagline,
+        footer p {
+            text-align: center;
         }
 
         /* Responsive */
@@ -876,7 +951,6 @@
                 <li><a href="#introduction">Introduction</a></li>
                 <li><a href="#resume">Resume</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
                 <li><a href="#leadership">Leadership</a></li>
                 <li><a href="#global">Global Awareness</a></li>
                 <li><a href="#future">Future Goals</a></li>
@@ -957,7 +1031,7 @@
             </div>
             <div style="margin-bottom: 1.5rem;">
                 <h4>Frameworks & Databases</h4>
-                <p>MySQL, Node.js (learning)</p>
+                <p>MySQL, Node.js</p>
             </div>
             <div>
                 <h4>Developer Tools</h4>
@@ -1001,38 +1075,38 @@
         <div class="project-grid">
             <div class="project-card fade-in">
                 <div class="project-header">
-                    <h3>Smart Cafe System</h3>
-                    <p>Desktop Application | 2025 (In Progress)</p>
+                    <h3>Campus-Eats</h3>
+                    <p>Web app| May 2025</p>
                 </div>
                 <div class="project-body">
                     <h4>Overview & Objectives</h4>
-                    <p>Developing a comprehensive desktop-based cafe management system to streamline operations including order tracking, billing, and inventory management.</p>
+                    <p>Developed a full-stack web platform that centralizes food delivery across the campus, connecting all stalls and hostels under a single system for efficient meal ordering and tracking.</p>
                     
                     <h4 style="margin-top: 1rem;">Methodologies</h4>
                     <ul style="margin-left: 1.5rem;">
-                        <li>Java Swing for intuitive GUI development</li>
-                        <li>MySQL for robust database management</li>
-                        <li>Modular architecture for scalability</li>
-                        <li>Event-driven programming paradigm</li>
+                        <li>MVC-based web architecture</li>
+                        <li>Relational database design with MySQL</li>
+                        <li>PHP for backend logic and data communication</li>
+                        <li>Responsive frontend using HTML, CSS, and JavaScript</li>
                     </ul>
                     
-                    <h4 style="margin-top: 1rem;">Key Features</h4>
+                    <h4 style="margin-top: 1rem;">Outcomes & Innovations</h4>
                     <ul style="margin-left: 1.5rem;">
-                        <li>Real-time order tracking system</li>
-                        <li>Automated billing and invoice generation</li>
-                        <li>Inventory management with low-stock alerts</li>
-                        <li>User authentication and role-based access</li>
+                        <li>Implemented real-time order tracking and management</li>
+                        <li>Streamlined campus-wide food service operations</li>
+                        <li>Developed a modular and scalable system architecture</li>
+                        <li>Improved user experience through intuitive UI design</li>
                     </ul>
                     
-                    <h4 style="margin-top: 1rem;">Challenges & Solutions</h4>
-                    <p><strong>Challenge:</strong> Ensuring database connectivity remains stable during high-frequency transactions.</p>
-                    <p><strong>Solution:</strong> Implemented connection pooling and transaction management to optimize performance.</p>
-                    
+                    <h4 style="margin-top: 1rem;">Critical Analysis</h4>
+                    <p>The project strengthened my backend integration and full-stack deployment skills. Future work could focus on role-based authentication, payment gateway integration, and hosting on cloud platforms for scalability.</p>
+                   
                     <div class="project-tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Swing</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">PHP</span>
                         <span class="tag">MySQL</span>
-                        <span class="tag">Desktop App</span>
                     </div>
                 </div>
             </div>
@@ -1076,106 +1150,38 @@
 
             <div class="project-card fade-in">
                 <div class="project-header">
-                    <h3>16-bit CPU "JAVIK 1.0"</h3>
-                    <p>Logisim | March 2025</p>
+                    <h3>Research Paper: XGBoost-Based Alzheimer’s Prediction</h3>
+                    <p>Python, Machine Learning | August 2025</p>
                 </div>
                 <div class="project-body">
                     <h4>Overview & Objectives</h4>
-                    <p>Designed and simulated a complete 16-bit CPU architecture to understand fundamental computer organization principles.</p>
+                    <p>Conducted research on early Alzheimer’s disease detection using machine learning techniques, aiming to enhance prediction accuracy through optimized model tuning and data preprocessing.</p>
                     
                     <h4 style="margin-top: 1rem;">Methodologies</h4>
                     <ul style="margin-left: 1.5rem;">
-                        <li>Digital logic design using Logisim</li>
-                        <li>Integration of ALU, control unit, and memory</li>
-                        <li>Instruction set architecture (ISA) design</li>
-                        <li>Microarchitecture implementation</li>
+                        <li>XGBoost algorithm implementation</li>
+                        <li>Recursive Feature Elimination for feature selection</li>
+                        <li>Randomized hyperparameter tuning for performance optimization</li>
+                        <li>Model evaluation using accuracy, recall, and F1-score metrics</li>
                     </ul>
                     
-                    <h4 style="margin-top: 1rem;">Key Components</h4>
+                    <h4 style="margin-top: 1rem;">Outcomes & Innovations</h4>
                     <ul style="margin-left: 1.5rem;">
-                        <li>Arithmetic Logic Unit (ALU) for computations</li>
-                        <li>Sequence counter for instruction flow</li>
-                        <li>Control unit for instruction decoding</li>
-                        <li>Register file and common bus architecture</li>
-                        <li>4KB addressable memory</li>
+                        <li>Achieved high predictive accuracy on medical datasets</li>
+                        <li>Demonstrated the impact of feature selection on reducing model complexity</li>
+                        <li>Proposed an efficient and reproducible ML pipeline for disease prediction</li>
                     </ul>
                     
-                    <h4 style="margin-top: 1rem;">Outcomes</h4>
-                    <p>Successfully validated the design through test programs demonstrating arithmetic operations, branching logic, and memory access. This project deepened my understanding of computer architecture and low-level system design.</p>
+                    <h4 style="margin-top: 1rem;">Critical Analysis</h4>
+                    <p>This research deepened my understanding of ML model optimization and data handling in healthcare analytics. Future improvements include integrating deep learning techniques and expanding dataset diversity for improved generalization.</p>
                     
                     <div class="project-tags">
-                        <span class="tag">Computer Architecture</span>
-                        <span class="tag">Logisim</span>
-                        <span class="tag">CPU Design</span>
-                        <span class="tag">Digital Logic</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Healthcare Analytics</span>
+                        <span class="tag">Data Science</span>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-        <h2>Advanced Skill Development & Mastery</h2>
-        
-        <div class="skills-grid">
-            <div class="skill-card fade-in">
-                <h3>💻 Technical Proficiencies</h3>
-                <div class="skill-tags">
-                    <span class="tag">C++</span>
-                    <span class="tag">Java</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">Data Structures</span>
-                    <span class="tag">Algorithms</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">HTML/CSS</span>
-                    <span class="tag">Node.js</span>
-                </div>
-                <p style="margin-top: 1rem;">
-                    <strong>Artifacts:</strong> 177+ LeetCode solutions demonstrating problem-solving expertise, ranging from array manipulation to dynamic programming and graph algorithms.
-                </p>
-            </div>
-
-            <div class="skill-card fade-in">
-                <h3>☁️ Cloud Computing</h3>
-                <div class="skill-tags">
-                    <span class="tag">AWS</span>
-                    <span class="tag">EC2</span>
-                    <span class="tag">S3</span>
-                    <span class="tag">Lambda</span>
-                    <span class="tag">CloudWatch</span>
-                    <span class="tag">IAM</span>
-                </div>
-                <p style="margin-top: 1rem;">
-                    <strong>Certification:</strong> AWS Certified Solutions Architect (SAA-C03) - demonstrating proficiency in designing distributed systems, cost optimization, and security best practices.
-                </p>
-            </div>
-
-            <div class="skill-card fade-in">
-                <h3>🎨 Creative Competencies</h3>
-                <div class="skill-tags">
-                    <span class="tag">System Design</span>
-                    <span class="tag">UI/UX</span>
-                    <span class="tag">Problem Solving</span>
-                    <span class="tag">Architecture</span>
-                </div>
-                <p style="margin-top: 1rem;">
-                    <strong>Design Portfolio:</strong> Created intuitive GUI applications demonstrating user-centered design principles and aesthetic appeal combined with functionality.
-                </p>
-            </div>
-
-            <div class="skill-card fade-in">
-                <h3>🤝 Soft Skills</h3>
-                <div class="skill-tags">
-                    <span class="tag">Leadership</span>
-                    <span class="tag">Communication</span>
-                    <span class="tag">Teamwork</span>
-                    <span class="tag">Mentoring</span>
-                    <span class="tag">Public Speaking</span>
-                </div>
-                <p style="margin-top: 1rem;">
-                    <strong>Performance Evaluation:</strong> Leading roles in ENCODE Club and ACM Chapter, conducting workshops, mentoring peers, and fostering collaborative learning environments.
-                </p>
             </div>
         </div>
     </section>
@@ -1186,7 +1192,7 @@
         
         <div class="card fade-in">
             <h3 style="color: var(--primary); margin-bottom: 1rem;">Cloud and DevOps Head - ENCODE Club</h3>
-            <p style="margin-bottom: 1rem;"><strong>Duration:</strong> 2024 - Present</p>
+            <p style="margin-bottom: 1rem;"><strong>Duration:</strong> June 2025 - July 2026</p>
             
             <h4>Roles & Responsibilities</h4>
             <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
@@ -1398,8 +1404,6 @@
                     <li>Leadership experience in technical clubs</li>
                     <li>Solid foundation in DSA and core CS</li>
                     <li>Quick learner and adaptable</li>
-                    <li>Excellent problem-solving skills</li>
-                    <li>Strong communication abilities</li>
                 </ul>
             </div>
 
@@ -1412,7 +1416,6 @@
                     <li>Limited exposure to large-scale systems</li>
                     <li>Need to improve time management</li>
                     <li>Open source contributions needed</li>
-                    <li>Public speaking confidence can improve</li>
                 </ul>
             </div>
 
@@ -1425,8 +1428,6 @@
                     <li>Startup ecosystem in India booming</li>
                     <li>University research collaborations</li>
                     <li>Tech conferences and hackathons</li>
-                    <li>Online learning platforms and courses</li>
-                    <li>Leadership roles in student chapters</li>
                 </ul>
             </div>
 
@@ -1439,7 +1440,6 @@
                     <li>Need to continuously upskill</li>
                     <li>Impostor syndrome in tech community</li>
                     <li>Work-life balance challenges</li>
-                    <li>AI automation of certain coding tasks</li>
                 </ul>
             </div>
         </div>
@@ -1518,9 +1518,18 @@
         <p><strong>Phone:</strong> +91 7567520798</p>
         
         <div class="social-links">
-            <a href="https://www.linkedin.com/in/dev-dobariya-a872b92aa" target="_blank" title="LinkedIn">🔗 LinkedIn</a>
-            <a href="https://github.com" target="_blank" title="GitHub">💻 GitHub</a>
-            <a href="mailto:devdobariya75@gmail.com" title="Email">📧 Email</a>
+            <a href="https://www.linkedin.com/in/dev-dobariya-a872b92aa" target="_blank" title="LinkedIn">
+                <img src="LinkedIn.png" alt="LinkedIn" class="social-icon">
+                <span class="label">LinkedIn</span>
+            </a>
+            <a href="https://github.com" target="_blank" title="GitHub">
+                <img src="github.png" alt="GitHub" class="social-icon">
+                <span class="label">GitHub</span>
+            </a>
+            <a href="mailto:devdobariya75@gmail.com" title="Email">
+                <img src="Gmail.png" alt="Email" class="social-icon">
+                <span class="label">Email</span>
+            </a>
         </div>
         
         <p style="margin-top: 2rem; opacity: 0.7;">© 2025 Dev Dobariya | Last Updated: November 2025</p>
